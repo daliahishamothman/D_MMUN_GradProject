@@ -1,0 +1,85 @@
+body {
+  background-image: url(bg.jpg);
+  margin-top: 5px;
+  padding-top: 5px;
+  background-color: rgb(6, 6, 92);
+  font-family: cursive;
+}
+.navbar {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+.navbar button {
+    padding: 10px 20px;
+    border-radius: 30px;
+    border: 1px;
+}
+input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #000000;
+  border-radius: 4px;
+  margin-top: 6px;
+  margin-bottom: 16px;
+}
+h1 {
+  color: rgb(0, 0, 0);
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.container {
+    width:90%;
+    margin-bottom: 30px;;
+    background: hsl(0, 0%, 100%);
+    text-align: left;
+    border-radius: 35px;
+    padding: 30px;
+}
+
+#message {
+  display:none;
+  background: #f1f1f1;
+  color: #000;
+  position: relative;
+  padding: 20px;
+  margin-top: 10px;
+  border-radius: 15px;
+}
+#message p {
+  padding: 10px 35px;
+  font-size: 18px;
+}
+
+.valid {
+  color: green;
+}
+
+.invalid {
+  color: red;
+}
+
+#password-page {
+    background-color: #ffffff;
+    color: #000000;
+    font-family: sans-serif; 
+    border: 1px solid #ffffff;
+}
+
+#bmi-page {
+    background-color: #1e1e2f; 
+    color: #ffffff; 
+    font-family: 'Times New Roman';
+    border: 3px solid #ffffff; 
+    border-radius: 25px; 
+}
+#bmi-page h1 { color: #ffffff; }
+
+#calculate_botton {
+    background-color: #ffffff;
+    color: #1e1e2f;
+    font-weight: bold;
+    border-radius: 30px;
+    padding: 12px;
+}

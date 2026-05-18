@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>task1</title>
+</head>
+<body>
+  <nav class="navbar">
+    <button onclick="showPage('password-page')">Password Checker</button>
+    <button onclick="showPage('bmi-page')">BMI Calculator</button>
+</nav>
+    <div class="container" id="password-page"> 
+        <div id="head">
+        <h1>Password checker</h1>
+        <br>
+         <form>
+        <label for="pass">Password</label>
+  <input type="password" id="pass" name="pass" pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}" title="Must contain at least one number and one uppercase and lowercase letter, and at least 8 or more characters" required>
+  </form> 
+</div>
+
+<div id="message">
+  <h3>Your password must have:</h3>
+<ul>
+    <li id="letter" class="invalid">A <b>lowercase</b> letter</li>
+    <li id="capital" class="invalid">A <b>capital (uppercase)</b> letter</li>
+    <li id="number" class="invalid">A <b>number</b></li>
+    <li id="length" class="invalid">Minimum <b>8 characters</b></li>
+  </ul>
+</div>
+    </div>
+    <script>
+let theInput = document.getElementById("pass");
+let letter = document.getElementById("letter");
+let capital = document.getElementById("capital");
+let number = document.getElementById("number");
+let length = document.getElementById("length");
+
+theInput.onfocus = function() {
+  document.getElementById("message").style.display = "block";
+}
+theInput.onblur = function() {
+  document.getElementById("message").style.display = "none";
+}
+theInput.onkeyup = function() {
+  let lowerCaseLetters = /[a-z]/g;
+  if(theInput.value.match(lowerCaseLetters)) {
+    letter.classList.remove("invalid");
+    letter.classList.add("valid");
+  } else {
+    letter.classList.remove("valid");
+    letter.classList.add("invalid");
+}
+
+  let upperCaseLetters = /[A-Z]/g;
+  if(theInput.value.match(upperCaseLetters)) {
+    capital.classList.remove("invalid");
+    capital.classList.add("valid");
+  } else {
+    capital.classList.remove("valid");
+    capital.classList.add("invalid");
+  }
+
+  let numbers = /[0-9]/g;
+  if(theInput.value.match(numbers)) {
+    number.classList.remove("invalid");
+    number.classList.add("valid");
+  } else {
+    number.classList.remove("valid");
+    number.classList.add("invalid");
+  }
+  if(theInput.value.length >= 8) {
+    length.classList.remove("invalid");
+    length.classList.add("valid");
+  } else {
+    length.classList.remove("valid");
+    length.classList.add("invalid");
+  }
+}
+</script>
+  <div class="container" id="bmi-page">  
+    <h1 id="bmi_header">BMI Calculator</h1>
+    <label for="height">Height (meters)</label>
+    <input type="number" id="height">
+    <label for="weight">Weight (kg)</label>
+    <input type="number" id="weight">
+    <button id="calculate_botton">Calculate</button>
+  <div id="result"></div>
+    </div>
+    <script>
+ let button = document.getElementById("calculate_botton");
+
+button.onclick = function () {
+
+    let height = document.getElementById("height").value;
+    let weight = document.getElementById("weight").value;
+    let result = document.getElementById("result");
+
+    if (height == "" || weight == "") {
+        result.innerHTML = "Please enter height and weight";
+    }
+
+    else {
+
+        let bmi = (weight / ((height * height))).toFixed(2);
+
+        if (bmi < 18.6) {
+            result.innerHTML = "Underweight: " + bmi;
+        }
+
+        else if (bmi < 24.9) {
+            result.innerHTML = "Normal: " + bmi;
+        }
+
+        else {
+            result.innerHTML = "Overweight: " + bmi;
+        }
+    }
+}
+</script>
+<script>
+function showPage(pageId) {
+    document.getElementById('password-page').style.display = 'none';
+    document.getElementById('bmi-page').style.display = 'none';
+    document.getElementById(pageId).style.display = 'block';
+}
+showPage('password-page');
+</script>
+</body>
+</html>
